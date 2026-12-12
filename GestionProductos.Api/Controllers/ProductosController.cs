@@ -29,8 +29,15 @@ public class ProductosController : ControllerBase
     [HttpPost]
     public IActionResult Post(Producto producto)
     {
-        _servicio.Agregar(producto);
-        return CreatedAtAction(nameof(Get), new { id = producto.Id }, producto);
+        try
+        {
+            _servicio.Agregar(producto);
+            return CreatedAtAction(nameof(Get), new { id = producto.Id }, producto);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(ex.Message); 
+        }
     }
 
     [HttpPatch("{id}/stock")]

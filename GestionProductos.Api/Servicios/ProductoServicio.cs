@@ -16,6 +16,9 @@ public class ProductoServicio : IProductoServicio
 
     public void Agregar(Producto producto)
     {
+        if (producto.Stock > 1000)
+            throw new InvalidOperationException("El stock no puede superar las 1000 unidades");
+
         producto.Id = _productos.Any() ? _productos.Max(p => p.Id) + 1 : 1;
         _productos.Add(producto);
     }

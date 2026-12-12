@@ -98,4 +98,14 @@ public class ProductoServicioTests
         var servicio = new ProductoServicio();
         Assert.Throws<KeyNotFoundException>(() => servicio.AjustarStock(99, 5));
     }
+
+    [Fact]
+    public void Agregar_StockMayorA1000_LanzaExcepcion()
+    {
+        var servicio = new ProductoServicio();
+        var productoInvalido = new Producto { Nombre = "Televisor", Stock = 1001 };
+
+        var excepcion = Assert.Throws<InvalidOperationException>(() => servicio.Agregar(productoInvalido));
+        Assert.Equal("El stock no puede superar las 1000 unidades", excepcion.Message);
+    }
 }
