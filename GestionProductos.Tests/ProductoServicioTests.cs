@@ -75,7 +75,8 @@ public class ProductoServicioTests
         servicio.AjustarStock(1, 10);
         Assert.Equal(30, servicio.ObtenerPorId(1)!.Stock);
     }
-
+    //
+    //
     [Fact]
     public void AjustarStock_CantidadNegativa_DisminuyeStock()
     {
@@ -83,6 +84,8 @@ public class ProductoServicioTests
         servicio.AjustarStock(1, -5); 
         Assert.Equal(15, servicio.ObtenerPorId(1)!.Stock); 
     }
+    //
+    //
 
     [Fact]
     public void AjustarStock_StockInsuficiente_LanzaExcepcion()
