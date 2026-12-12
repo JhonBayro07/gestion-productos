@@ -81,7 +81,7 @@ public class ProductoServicioTests
     {
         var servicio = new ProductoServicio();
         servicio.AjustarStock(1, -5); 
-        Assert.Equal(15, servicio.ObtenerPorId(1)!.Stock); 
+        Assert.Equal(999, servicio.ObtenerPorId(1)!.Stock); 
     }
 
     [Fact]
